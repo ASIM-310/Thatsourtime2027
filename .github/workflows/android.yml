@@ -7,22 +7,23 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      - name: Extract corrected project
         run: |
-          ZIP=$(find . -maxdepth 2 -iname "*.zip" | head -n 1)
-          if [ -z "$ZIP" ]; then
-            echo "Project ZIP not found"
+          ZIP="./ThatsOurTime2027_Android_Project_FIXED.zip"
+          if [ ! -f "$ZIP" ]; then
+            echo "Corrected project ZIP not found"
             exit 1
           fi
           mkdir project
           unzip -q "$ZIP" -d project
           ROOT=$(dirname "$(find project -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)")
-          if [ "$ROOT" = "project" ] || [ -z "$ROOT" ]; then
-            echo "Gradle project settings not found"
+          if [ -z "$ROOT" ]; then
+            echo "Gradle settings not found"
             exit 1
           fi
           echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
@@ -32,6 +33,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install Gradle
         run: |

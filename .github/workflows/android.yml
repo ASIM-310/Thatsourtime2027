@@ -14,7 +14,7 @@ jobs:
 
       - name: Extract corrected project
         run: |
-          ZIP="./ThatsOurTime2027_Android_Project_FIXED.zip"
+          ZIP="./ThatsOurTime2027_DarkTheme_Project.zip"
           if [ ! -f "$ZIP" ]; then
             echo "Corrected project ZIP not found"
             exit 1

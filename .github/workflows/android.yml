@@ -14,8 +14,9 @@ jobs:
 
       - name: Extract corrected project
         run: |
-          ZIP= "ThatsOurTime2027_PRO_Hybrid_Project.zip"
+          
           if [ ! -f "$ZIP" ]; then
+          ZIP="./ThatsOurTime2027_PRO_Hybrid_Project.zip"
             echo "Corrected project ZIP not found"
             exit 1
           fi
